@@ -223,6 +223,31 @@ h3 { font-size: 24px; }
 .price-card .btn { margin-top: auto; }
 .add-on-pricing,
 .product-addons { margin-top: 18px; }
+.scene-grid .image-card,
+.dark-band .scene-card {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+.scene-card img { height: 300px; }
+.scene-card .image-card-body p { color: #c8d0da; }
+.responsibility-section {
+  margin-top: 70px;
+  background:
+    linear-gradient(90deg, rgba(13, 23, 38, 0.92), rgba(13, 23, 38, 0.72)),
+    url("https://skykite.net/assets/images/careers-bg.jpg") center / cover no-repeat;
+  color: #fff;
+}
+.responsibility-panel { padding-top: 96px; padding-bottom: 96px; }
+.responsibility-copy { max-width: 980px; }
+.responsibility-copy p { color: #d9e0e8; font-size: 18px; max-width: 760px; }
+.responsibility-points { margin-top: 32px; }
+.responsibility-points .detail-pill {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+.responsibility-points .detail-pill span { color: #d9e0e8; }
 .dark-band { background: var(--ink); color: #fff; margin: 70px 0 0; }
 .dark-band .section { padding-top: 86px; padding-bottom: 86px; }
 .dark-band p, .dark-band .card p { color: #c8d0da; }
@@ -365,7 +390,33 @@ h3 { font-size: 24px; }
 @media (max-width: 960px) {
   .showcase, .grid-2, .grid-3, .image-split, .wide-copy, .detail-strip, .footer, .footer-links, .article-list { grid-template-columns: 1fr; }
   .section-heading { display: block; }
-  .nav-links { display: none; }
+  .nav-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 12px;
+  }
+  .brand { width: 100%; }
+  .nav-links {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 8px 0 2px;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  .nav-links a {
+    flex: 0 0 auto;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.78);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 650;
+  }
 }
 @media (max-width: 640px) {
   .hero-grid { min-height: auto; }
@@ -375,6 +426,7 @@ h3 { font-size: 24px; }
   .hero-visual img { height: 360px; min-height: 360px; mix-blend-mode: normal; }
   .visual-caption { display: block; }
   .prototype-frame { height: 300px; }
-  .image-card img { height: 300px; }
+  .image-card img, .scene-card img { height: 300px; }
   .wide-product img { height: 360px; }
+  .responsibility-panel { padding-top: 72px; padding-bottom: 72px; }
 }
