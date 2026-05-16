@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>天鸢实验室宣传册</title>
+  <style>
+    :root {
+      --blue: #0b5ed7;
+      --blue-2: #0f8cff;
+      --ink: #14213d;
+      --muted: #5d6b82;
+      --line: #d9e8ff;
+      --soft: #f3f8ff;
+      --paper: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #dfe7f2;
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", Arial, sans-serif;
+      line-height: 1.55;
+    }
+
+    .book {
+      width: 210mm;
+      margin: 0 auto;
+    }
+
+    .page {
+      position: relative;
+      width: 210mm;
+      height: 297mm;
+      padding: 16mm 15mm 14mm;
+      overflow: hidden;
+      background: var(--paper);
+      page-break-after: always;
+      break-after: page;
+      box-shadow: 0 12px 36px rgba(20, 33, 61, 0.16);
+    }
+
+    .page + .page {
+      margin-top: 14px;
+    }
+
+    .page::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(11, 94, 215, 0.08), transparent 40%),
+        linear-gradient(180deg, rgba(15, 140, 255, 0.08), transparent 28%);
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 8mm;
+      font-size: 11px;
+      letter-spacing: 0;
+      color: var(--muted);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      color: var(--ink);
+      font-size: 22px;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 9px;
+    }
+
+    .page-num {
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .kicker {
+      margin: 0 0 6px;
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 14px;
+      font-size: 48px;
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin-bottom: 8px;
+      font-size: 31px;
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin-bottom: 7px;
+      font-size: 17px;
+      line-height: 1.25;
+    }
+
+    .lead {
+      max-width: 640px;
+      color: #263956;
+      font-size: 17px;
+    }
+
+    .section-intro {
+      max-width: 610px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .cover {
+      padding: 15mm;
+      color: var(--ink);
+      background: #f4f9ff;
+    }
+
+    .cover::before {
+      background:
+        linear-gradient(90deg, rgba(244, 249, 255, 0.86), rgba(244, 249, 255, 0.58) 54%, rgba(244, 249, 255, 0.3)),
+        linear-gradient(180deg, rgba(244, 249, 255, 0.46), rgba(230, 242, 255, 0.7));
+      z-index: 1;
+    }
+
+    .cover-wall {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 74.25mm;
+      gap: 4px;
+      opacity: 0.78;
+      filter: saturate(1.04) contrast(1.02);
+    }
+
+    .cover-wall img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cover-wall img:nth-child(1),
+    .cover-wall img:nth-child(6) {
+      grid-column: span 2;
+    }
+
+    .cover-wall img:nth-child(4),
+    .cover-wall img:nth-child(9) {
+      grid-row: span 2;
+    }
+
+    .cover .content {
+      justify-content: space-between;
+    }
+
+    .cover .brand-row,
+    .cover .lead {
+      color: #31445f;
+    }
+
+    .cover .brand {
+      color: var(--ink);
+      font-size: 30px;
+      text-shadow: 0 2px 14px rgba(255, 255, 255, 0.9);
+    }
+
+    .cover .brand img {
+      width: 58px;
+      height: 58px;
+    }
+
+    .cover h1 {
+      max-width: none;
+      font-size: 43px;
+      white-space: nowrap;
+    }
+
+    .cover-panel {
+      max-width: 720px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .meta {
+      min-height: 66px;
+      padding: 12px;
+      border: 1px solid rgba(11, 94, 215, 0.18);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(4px);
+    }
+
+    .meta strong {
+      display: block;
+      font-size: 20px;
+    }
+
+    .meta span {
+      display: block;
+      margin-top: 2px;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .cover-foot {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 12px;
+      color: #31445f;
+    }
+
+    .image-band {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+      height: 130mm;
+    }
+
+    .image-band img,
+    .gallery img,
+    .product-card img,
+    .study-grid img,
+    .origin-grid img,
+    .contact-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .image-tile,
+    .gallery-tile,
+    .product-card,
+    .info-box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .image-tile {
+      position: relative;
+    }
+
+    .caption {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      color: #fff;
+      background: rgba(7, 34, 79, 0.72);
+      font-size: 11px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12mm;
+      margin-top: 12mm;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .product-card {
+      display: grid;
+      grid-template-rows: 68mm minmax(0, 1fr);
+      min-height: 0;
+      height: 100%;
+    }
+
+    .product-card > img {
+      height: 68mm;
+      min-height: 0;
+    }
+
+    .product-body {
+      padding: 10px 12px 12px;
+      display: grid;
+      grid-template-rows: auto 39px 25px 62px minmax(0, 1fr);
+      gap: 6px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .product-body h3 {
+      margin-bottom: 0;
+      min-height: 42px;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .product-body p {
+      color: var(--muted);
+      font-size: 10.5px;
+      line-height: 1.42;
+      margin-bottom: 0;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .tag-line {
+      margin-top: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      overflow: hidden;
+      align-content: flex-start;
+    }
+
+    .tag {
+      padding: 4px 7px;
+      border-radius: 5px;
+      background: var(--soft);
+      color: var(--blue);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .product-extra {
+      margin-top: 0;
+      padding-top: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-rows: minmax(0, 1fr);
+      gap: 7px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .product-extra span {
+      min-height: 0;
+      padding: 5px 7px;
+      border-radius: 6px;
+      background: var(--soft);
+      color: #31445f;
+      font-size: 9.4px;
+      line-height: 1.26;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .product-extra strong {
+      display: block;
+      color: var(--blue);
+      font-size: 10.8px;
+      line-height: 1.25;
+    }
+
+    .product-extra.price span {
+      background: #eef6ff;
+    }
+
+    .mini-photo {
+      grid-column: span 2;
+      min-height: 0;
+      height: auto;
+      overflow: hidden;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+    }
+
+    .product-notes {
+      margin: 0;
+      padding: 7px 9px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: linear-gradient(180deg, #fff, #f7fbff);
+      color: #31445f;
+      font-size: 9.6px;
+      line-height: 1.26;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .product-notes li {
+      margin: 0 0 3px;
+    }
+
+    .product-notes li:last-child {
+      margin-bottom: 0;
+    }
+
+    .mini-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .page-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8mm;
+      padding-top: 7px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-auto-rows: 23mm;
+      gap: 6px;
+      margin-top: 7mm;
+      flex: 1;
+      align-content: stretch;
+    }
+
+    .gallery-tile {
+      position: relative;
+      min-height: 0;
+    }
+
+    .gallery-tile.wide {
+      grid-column: span 3;
+      grid-row: span 2;
+    }
+
+    .gallery-tile.tall {
+      grid-column: span 2;
+      grid-row: span 3;
+    }
+
+    .gallery-tile.mid {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .gallery-tile.banner {
+      grid-column: span 4;
+      grid-row: span 2;
+    }
+
+    .gallery-note {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 5px 7px;
+      color: #fff;
+      background: rgba(7, 34, 79, 0.72);
+      font-size: 10px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12mm;
+      margin-top: 12mm;
+      align-items: stretch;
+      flex: 1;
+    }
+
+    .study-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .study-grid img {
+      height: 55mm;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .info-stack {
+      display: grid;
+      gap: 9px;
+    }
+
+    .info-box {
+      padding: 12px;
+    }
+
+    .info-box strong {
+      color: var(--blue);
+    }
+
+    .info-box p,
+    .info-box li {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .origin-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 10mm;
+      margin-top: 11mm;
+      flex: 1;
+    }
+
+    .origin-photo-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-auto-rows: 36mm;
+      gap: 8px;
+    }
+
+    .origin-photo-stack img {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .origin-photo-stack img.wide {
+      grid-column: span 2;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12mm;
+      margin-top: 14mm;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .contact-photo {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      min-height: 170mm;
+    }
+
+    .contact-collage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-auto-rows: 42mm;
+      gap: 8px;
+    }
+
+    .contact-collage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .contact-collage img.wide {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-item {
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .contact-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .contact-item strong {
+      display: block;
+      margin-top: 2px;
+      color: var(--ink);
+      font-size: 16px;
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .book {
+        width: auto;
+        margin: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+
+      .page + .page {
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="book">
+    <section class="page cover">
+      <div class="cover-wall" aria-hidden="true">
+        <img src="天鸢实验室/大学无人机航模展览天鸢实验室.png" alt="" />
+        <img src="天鸢实验室/各种各样的航模.jpg" alt="" />
+        <img src="天鸢实验室/大型无人机调试实践.png" alt="" />
+        <img src="天鸢实验室/交科赛参赛实况.jpg" alt="" />
+        <img src="天鸢实验室/专家指导项目.jpg" alt="" />
+        <img src="assets/images/home/hero-education-uav-platform.png" alt="" />
+        <img src="天鸢实验室/实验室作品-环形翼无人机.jpg" alt="" />
+        <img src="天鸢实验室/国际合作友人联合拍摄宣传片.jpg" alt="" />
+        <img src="天鸢实验室/团队前往行远小学讲解航空知识.jpg" alt="" />
+        <img src="天鸢实验室/航空楼顶合照.jpg" alt="" />
+      </div>
+      <div class="content">
+        <div class="brand-row">
+          <div class="brand"><img src="assets/images/brand/tianyuan-lab-logo.png" alt="天鸢实验室 logo" />天鸢实验室</div>
+          <span>Education & Research UAV Platforms</span>
+        </div>
+        <div class="cover-panel">
+          <p class="kicker">A4 Brochure 2026</p>
+          <h1>教育无人机与科研教学级平台</h1>
+          <p class="lead">面向高校、职业院校、青少年研学和无人机培训机构，提供可稳定飞行、可二次开发、可安全开课的整机套件、飞控实验台、虚拟仿真系统、固定翼定制与研学课程。</p>
+          <div class="meta-grid">
+            <div class="meta"><strong>PX4 / AP</strong><span>开源飞控教学与二次开发</span></div>
+            <div class="meta"><strong>Safety</strong><span>安全飞行训练与实验室方案</span></div>
+            <div class="meta"><strong>Custom</strong><span>固定翼设计制作试飞服务</span></div>
+          </div>
+        </div>
+        <div class="cover-foot">
+          <span>整机套件 / 课程文档 / 安全场地 / 竞赛训练 / 研学计划</span>
+          <span>www.tianyuan.space</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="page home-page">
+      <div class="content">
+        <div class="brand-row"><div class="brand"><img src="assets/images/brand/tianyuan-lab-logo.png" alt="" />天鸢实验室</div><span class="page-num">01 主页</span></div>
+        <p class="kicker">What We Build</p>
+        <h2>把真实无人机工程系统，转化为可教学、可验证、可维护的课堂平台。</h2>
+        <p class="section-intro">围绕“能飞、能教、能改、能维护、能安全上课”的交付标准，建设适合课程、实训、竞赛、研学和科研验证的无人机产品矩阵。</p>
+        <div class="image-band">
+          <div class="image-tile">
+            <img src="assets/images/home/hero-education-uav-platform.png" alt="教育无人机平台" />
+            <div class="caption">教育无人机与科研教学级平台：整机套件、安全场地、课程文档、定制开发。</div>
+          </div>
+          <div class="info-stack">
+            <div class="image-tile"><img src="assets/images/home/scene-university-course.png" alt="高校课程" /><div class="caption">高校课程：飞行控制、导航定位、嵌入式开发。</div></div>
+            <div class="image-tile"><img src="assets/images/home/scene-vocational-training.png" alt="职业院校实训" /><div class="caption">职业实训：装调检修、安全飞行、故障排查。</div></div>
+          </div>
+        </div>
+        <div class="pill-row">
+          <span class="pill">教育无人机</span>
+          <span class="pill">安全实训场地</span>
+          <span class="pill">科研与定制验证</span>
+          <span class="pill">青少年星鸢计划</span>
+          <span class="pill">竞赛训练支持</span>
+        </div>
+        <div class="page-footer"><span>天鸢实验室宣传册</span><span>教学级无人机平台</span></div>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="content">
+        <div class="brand-row"><div class="brand"><img src="assets/images/brand/tianyuan-lab-logo.png" alt="" />产品矩阵</div><span class="page-num">02 产品页</span></div>
+        <p class="kicker">Software & Competition</p>
+        <h2>虚拟仿真系统与足球无人机竞技套件</h2>
+        <p class="section-intro">先在电脑中建立安全认知，再通过低门槛竞赛训练飞行控制、团队协作和快速维修能力。</p>
+        <div class="products">
+          <article class="product-card">
+            <img src="assets/images/virtual-simulation-lab/virtual-simulation-lab-system.png" alt="无人机虚拟仿真实验室系统" />
+            <div class="product-body">
+              <h3>无人机组装调试虚拟仿真实验室系统</h3>
+              <p>学生使用电脑完成接线、设备连接、原理图理解、飞控调试、故障排查和实验考核。软件自主研发，电脑硬件可选，支持分开订购。</p>
+              <div class="tag-line"><span class="tag">虚拟接线</span><span class="tag">在线调试</span><span class="tag">可评分考核</span></div>
+              <ul class="product-notes">
+                <li>系统组成：四旋翼/固定翼接线模块、原理图学习、设备识别、飞控调试流程、故障库与学习记录。</li>
+                <li>实验内容：电源、动力、接收机、GPS/数传、地面站参数、固定翼舵面方向检查。</li>
+                <li>教学管理：教师任务书、学生步骤、错误提示、实验报告模板、成绩记录和课堂演示素材。</li>
+              </ul>
+              <div class="product-extra">
+                <span><strong>软件授权</strong>￥9,800 起，支持单套试用与机房部署。</span>
+                <span><strong>适用对象</strong>无人机专业、职业院校、高校实验室。</span>
+                <div class="mini-photo"><img src="assets/images/virtual-simulation-lab/virtual-simulation-lab-classroom.png" alt="虚拟仿真实验室课堂参考" /></div>
+              </div>
+            </div>
+          </article>
+          <article class="product-card">
+            <img src="assets/images/soccer-drone/soccer-drone-competition-kit.png" alt="足球无人机竞技套件" />
+            <div class="product-body">
+              <h3>足球无人机竞技套件</h3>
+              <p>低价、耐摔、易维护的对抗型无人机赛事设备，支持 FPV 第一视角与目视操控，适合学校社团、青少年竞赛和训练营。</p>
+              <div class="tag-line"><span class="tag">FPV</span><span class="tag">目视训练</span><span class="tag">赛事课堂包</span></div>
+              <ul class="product-notes">
+                <li>训练任务：1v1、2v2、小队对抗、穿门、控球、进攻防守与团队策略。</li>
+                <li>设备重点：全包围防撞结构、快拆桨叶、常见电池、标准遥控链路，适合高频训练。</li>
+                <li>课堂组织：可配球门、备件、维修工具、训练规则和赛事组织资料。</li>
+              </ul>
+              <div class="product-extra price">
+                <span><strong>单机目视版</strong>￥1,980 起，适合社团入门训练。</span>
+                <span><strong>FPV 竞技版</strong>￥3,980 起，可选眼镜或显示终端。</span>
+                <span><strong>课堂包</strong>多台设备、球门、备件和赛事组织资料。</span>
+                <span><strong>训练价值</strong>飞行控制、路线判断、团队协作、快速维修。</span>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="page-footer"><span>每页 2 个产品</span><span>software / competition</span></div>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="content">
+        <div class="brand-row"><div class="brand"><img src="assets/images/brand/tianyuan-lab-logo.png" alt="" />产品矩阵</div><span class="page-num">03 产品页</span></div>
+        <p class="kicker">Safety Training</p>
+        <h2>实验室安全解决方案与安全教练飞行平台</h2>
+        <p class="section-intro">把飞行课堂的风险前置管理，让学生先敢飞，再学会飞。</p>
+        <div class="products">
+          <article class="product-card">
+            <img src="assets/images/lab-safety-solution/lab-safety-solution-overview.png" alt="无人机实验室安全解决方案" />
+            <div class="product-body">
+              <h3>实验室安全解决方案</h3>
+              <p>配置阻拦网飞行区、缓冲地垫、电池防火柜、教师应急管控台和安全 SOP，让室内飞行训练更可控、更易验收。</p>
+              <div class="tag-line"><span class="tag">阻拦网</span><span class="tag">电池安全</span><span class="tag">应急管控</span></div>
+              <ul class="product-notes">
+                <li>建设内容：飞行防护区、观察区、缓冲地垫、电池防火柜、充电管理和动线规划。</li>
+                <li>安全流程：上课检查、解锁条件、教师应急接管、电池异常处理和飞行后复盘。</li>
+                <li>适配课程：室内悬停、新手操控、装调检修、集群入门与社团活动。</li>
+              </ul>
+              <div class="product-extra">
+                <span><strong>空间建设</strong>飞行区、防护网、缓冲地垫与动线规划。</span>
+                <span><strong>安全交付</strong>电池存储、应急断电、教师控制台和 SOP。</span>
+                <span><strong>验收友好</strong>适合室内实训室、社团场地和示范课堂。</span>
+                <span><strong>配套产品</strong>可联动安全教练机、F450/F550 和飞控测试台。</span>
+              </div>
+            </div>
+          </article>
+          <article class="product-card">
+            <img src="assets/images/safe-trainer-platform/safe-trainer-guarded-quadcopter.png" alt="安全教练飞行平台" />
+            <div class="product-body">
+              <h3>安全教练飞行平台</h3>
+              <p>250mm / 450mm 可选，全包围桨叶保护罩，适合新手飞行训练、室内光流悬停、外场基础操控和集群课程入门。</p>
+              <div class="tag-line"><span class="tag">桨叶保护</span><span class="tag">光流定位</span><span class="tag">集群扩展</span></div>
+              <ul class="product-notes">
+                <li>课程训练：油门、方向、悬停、低速绕点、穿越、姿态限制和失控保护认知。</li>
+                <li>平台特点：全包围保护罩、低速模式、定高/光流悬停，可加编号与定位标记。</li>
+                <li>采购建议：按班级分组采购，并预留保护罩、桨叶、电池和维修备件。</li>
+              </ul>
+              <div class="product-extra price">
+                <span><strong>250mm 基础安全版</strong>￥2,980 起，适合室内新手训练。</span>
+                <span><strong>450mm 开源训练版</strong>￥6,980 起，适合外场和开源飞控教学。</span>
+                <span><strong>集群课堂套装</strong>￥39,800 起，多机编号、定位和备件包。</span>
+                <span><strong>安全重点</strong>低速模式、保护罩、姿态限制、失控保护。</span>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="page-footer"><span>每页 2 个产品</span><span>safety / trainer</span></div>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="content">
+        <div class="brand-row"><div class="brand"><img src="assets/images/brand/tianyuan-lab-logo.png" alt="" />产品矩阵</div><span class="page-num">04 产品页</span></div>
+        <p class="kicker">Fixed-wing</p>
+        <h2>固定翼教练平台与定制固定翼服务</h2>
+        <p class="section-intro">一端服务批量课堂，一端服务高校和科研团队的快速样机验证。</p>
+        <div class="products">
+          <article class="product-card">
+            <img src="assets/images/fixed-wing-trainer/fixed-wing-trainer-aircraft.png" alt="固定翼教练飞行平台" />
+            <div class="product-body">
+              <h3>固定翼教练飞行平台</h3>
+              <p>泡沫高翼教练机，抗摔、易修、适合批量教学，帮助学生通过手抛、航线、降落和维修训练建立固定翼飞行手感。</p>
+              <div class="tag-line"><span class="tag">高翼稳定</span><span class="tag">抗摔易修</span><span class="tag">批量教学</span></div>
+              <ul class="product-notes">
+                <li>结构特点：高翼稳定布局、后推螺旋桨、EPO/EPP 泡沫机身，炸机后可快速维修。</li>
+                <li>课程任务：手抛、低速巡航、转弯、降落、航线训练、重心检查和舵面维护。</li>
+                <li>班级配置：建议整机、备用机翼、胶水、电池、桨叶和维修工具同步采购。</li>
+              </ul>
+              <div class="product-extra price">
+                <span><strong>单机入门版</strong>￥1,980 起，适合教师样机和试飞验证。</span>
+                <span><strong>课堂训练版</strong>￥9,800 起，多组学生轮换训练。</span>
+                <span><strong>进阶飞控版</strong>￥19,800 起，进入固定翼自动驾驶入门。</span>
+                <span><strong>课程任务</strong>手抛、转弯、降落、航线、维修复盘。</span>
+              </div>
+            </div>
+          </article>
+          <article class="product-card">
+            <img src="assets/images/custom-fixed-wing/custom-fixed-wing-service.png" alt="定制固定翼无人机服务" />
+            <div class="product-body">
+              <h3>定制固定翼无人机设计制作试飞</h3>
+              <p>从需求梳理、气动布局、结构制作、动力匹配、飞控集成到外场试飞，帮助团队低成本验证航时、载荷和性能参数。</p>
+              <div class="tag-line"><span class="tag">￥10,000 起</span><span class="tag">设计制作</span><span class="tag">试飞复盘</span></div>
+              <ul class="product-notes">
+                <li>需求评审：明确翼展、载荷、航时、速度、起降方式、场地和预算。</li>
+                <li>交付闭环：总体设计、样机制作、飞控集成、地面测试、外场试飞与数据复盘。</li>
+                <li>适合场景：课程设计、毕业设计、竞赛样机、科研前期验证和实验室方向探索。</li>
+              </ul>
+              <div class="product-extra">
+                <span><strong>基础验证样机</strong>常规布局、模型制作、基础试飞和改进建议。</span>
+                <span><strong>飞控集成验证</strong>GPS、空速、航线任务、飞行日志与数据复盘。</span>
+                <span><strong>科研定制项目</strong>特殊构型、载荷、电源、材料和多轮迭代。</span>
+                <span><strong>交付资料</strong>参数表、结构建议、试飞记录、调参说明。</span>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="page-footer"><span>每页 2 个产品</span><span>fixed-wing / custom</span></div>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="content">
+        <div class="brand-row"><div class="brand"><img src="assets/images/brand/tianyuan-lab-logo.png" alt="" />产品矩阵</div><span class="page-num">05 产品页</span></div>
+        <p class="kicker">Autopilot Lab</p>
+        <h2>PX4 多旋翼平台与飞控测试开发套件</h2>
+        <p class="section-intro">从完整整机飞行，到无桨桌面调试，覆盖开源飞控教学的关键链路。</p>
+        <div class="products">
+          <article class="product-card">
+            <img src="assets/images/multirotor/px4-multirotor-hero.png" alt="PX4 多旋翼教学开发平台" />
+            <div class="product-body">
+              <h3>PX4 多旋翼教学开发平台</h3>
+              <p>开箱即教的工程化整机套件，配套装配手册、调参文档和实验模块，覆盖传感器标定、PID 调参、航点飞行与日志分析。</p>
+              <div class="tag-line"><span class="tag">PX4</span><span class="tag">整机套件</span><span class="tag">8+ 实验模块</span></div>
+              <ul class="product-notes">
+                <li>教学链路：机架装配、动力系统、飞控接线、传感器标定、模式设置与首飞检查。</li>
+                <li>实验方向：姿态控制、位置控制、航点飞行、PID 调参、故障诊断与 MAVLink 通信。</li>
+                <li>交付资料：装配手册、调参文档、飞行检查表、实验指导和日志分析案例。</li>
+              </ul>
+              <div class="product-extra">
+                <span><strong>实验模块</strong>标定、模式、PID、航点、日志、MAVLink。</span>
+                <span><strong>课堂交付</strong>整机、备件、装配手册、调参文档。</span>
+                <div class="mini-photo"><img src="assets/images/multirotor/px4-multirotor-detail-fc-bay.png" alt="PX4 多旋翼飞控舱细节" /></div>
+              </div>
+            </div>
+          </article>
+          <article class="product-card">
+            <img src="assets/images/flight-controller-kit/flight-controller-test-kit.png" alt="飞控测试与开发套件" />
+            <div class="product-body">
+              <h3>飞控测试与开发套件</h3>
+              <p>桌面化飞控实验平台，不装桨、不起飞，也能完成接线、标定、MAVLink 通信、日志分析、故障注入和二次开发验证。</p>
+              <div class="tag-line"><span class="tag">无桨安全</span><span class="tag">MAVLink</span><span class="tag">12+ 实验任务</span></div>
+              <ul class="product-notes">
+                <li>接口透明：飞控、电源、GPS、数传、接收机、PWM/Servo、I2C/CAN/TELEM 分区布置。</li>
+                <li>实验能力：IMU/罗盘/遥控器标定、模式切换、故障保护、MAVLink 数据读取与日志分析。</li>
+                <li>开发方向：Python、ROS、嵌入式课程读取状态数据并编写控制实验。</li>
+              </ul>
+              <div class="product-extra price">
+                <span><strong>基础测试版</strong>￥4,980 起，飞控认知与安全标定。</span>
+                <span><strong>开发教学版</strong>￥8,980 起，MAVLink、日志和示例代码。</span>
+                <span><strong>实验室套装</strong>￥39,800 起，多套分组与教师培训。</span>
+                <span><strong>安全价值</strong>不装桨也能讲清楚无人机“大脑”。</span>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="page-footer"><span>每页 2 个产品</span><span>PX4 / development</span></div>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="content">
+        <div class="brand-row"><div class="brand"><img src="assets/images/brand/tianyuan-lab-logo.png" alt="" />产品矩阵</div><span class="page-num">06 产品页</span></div>
+        <p class="kicker">DIY Kits</p>
+        <h2>F450 四轴套件与 F550 六轴套件</h2>
+        <p class="section-intro">成熟开源生态、备件易得、结构直观，适合无人机装调实训和低成本分组课堂。</p>
+        <div class="products">
+          <article class="product-card">
+            <img src="assets/images/diy/f450-quadcopter-diy-kit.png" alt="F450 四轴开源套件" />
+            <div class="product-body">
+              <h3>F450 四轴开源 DIY 套件</h3>
+              <p>450mm 级 X 型四旋翼，适合装配、焊接、电调校准、PX4/ArduPilot 飞控入门、定高定点飞行与日志分析课程。</p>
+              <div class="tag-line"><span class="tag">￥3,980 起</span><span class="tag">450mm</span><span class="tag">开源飞控</span></div>
+              <ul class="product-notes">
+                <li>推荐配置：F450 X 型机架、2212/920KV 级电机、30A ESC、10 寸桨、Pixhawk 兼容飞控与 GPS。</li>
+                <li>课程内容：结构认知、焊接接线、电调校准、地面站连接、首飞安全与基础航点任务。</li>
+                <li>交付资料：装配指导、接线图、校准流程、首飞检查表、基础实验讲义和故障排查表。</li>
+              </ul>
+              <div class="product-extra price">
+                <span><strong>基础装调版</strong>￥3,980 起，装配与地面站标定。</span>
+                <span><strong>课堂实训版</strong>￥5,980 起，含数传、备件和任务。</span>
+                <span><strong>批量课程包</strong>￥29,800 起，5 套起实验室分组。</span>
+                <span><strong>适合入门</strong>结构直观、资料成熟、备件易得。</span>
+              </div>
+            </div>
+          </article>
+          <article class="product-card">
+            <img src="assets/images/diy/f550-hexacopter-diy-kit.png" alt="F550 六轴开源套件" />
+            <div class="product-body">
+              <h3>F550 六轴开源 DIY 套件</h3>
+              <p>550mm 级六旋翼平台，提供更大安装空间和载荷余量，适合六旋翼混控、动力冗余、载荷重心和航点任务实验。</p>
+              <div class="tag-line"><span class="tag">￥5,980 起</span><span class="tag">六轴混控</span><span class="tag">载荷实验</span></div>
+              <ul class="product-notes">
+                <li>推荐配置：F550 六轴机架、六组动力、起落架、Pixhawk 兼容飞控、GPS、数传和备件包可选。</li>
+                <li>进阶实验：六轴混控、动力冗余、载荷重心、航点任务、振动控制与电流余量分析。</li>
+                <li>交付资料：六轴装配手册、混控检查表、重心复核流程、航点任务实验和日志分析案例。</li>
+              </ul>
+              <div class="product-extra price">
+                <span><strong>基础六轴版</strong>￥5,980 起，六轴装调与基础飞行。</span>
+                <span><strong>进阶实训版</strong>￥8,980 起，航点、载荷和日志分析。</span>
+                <span><strong>实验室课程包</strong>￥39,800 起，多套分组与教师资料。</span>
+                <span><strong>进阶价值</strong>混控矩阵、冗余、重心与电流余量。</span>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="page-footer"><span>每页 2 个产品</span><span>F450 / F550</span></div>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="content">
+        <div class="brand-row"><div class="brand"><img src="assets/images/brand/tianyuan-lab-logo.png" alt="" />产品矩阵</div><span class="page-num">07 产品页</span></div>
+        <p class="kicker">VTOL & Field Test</p>
+        <h2>垂起固定翼课堂与外场试飞支持</h2>
+        <p class="section-intro">兼顾垂直起降与固定翼巡航两种模式，把结构、气动、飞控和地面站流程放进一套教学样机。</p>
+        <div class="products">
+          <article class="product-card">
+            <img src="assets/images/vtol/vtol-composite-wing-hero.png" alt="垂起固定翼课堂" />
+            <div class="product-body">
+              <h3>垂起固定翼课堂</h3>
+              <p>教学级 VTOL 固定翼方案，覆盖垂直起降、悬停、模式切换、固定翼巡航、载荷挂载、重心管理和日志分析。</p>
+              <div class="tag-line"><span class="tag">1.5-2.5m</span><span class="tag">VTOL</span><span class="tag">PX4 / AP</span></div>
+              <ul class="product-notes">
+                <li>样机参数：复合翼 VTOL，1.5m、2.0m、2.5m 翼展可选，模块化机翼快速拆装。</li>
+                <li>典型实验：垂起转换、航点飞行、载荷挂载、航时航程、重心变化与 PX4 参数调试。</li>
+                <li>交付内容：稳定飞行样机、结构参数、飞行视频、实验指导、调参文档和售后说明。</li>
+              </ul>
+              <div class="product-extra">
+                <span><strong>标准样机套件</strong>￥30,000+，适合课程验证与展示。</span>
+                <span><strong>教学平台套装</strong>￥50,000+，含视频、文档和典型实验。</span>
+                <div class="mini-photo"><img src="assets/images/vtol/vtol-modular-wing-detail.png" alt="VTOL 模块化机翼细节" /></div>
+              </div>
+            </div>
+          </article>
+          <article class="product-card">
+            <img src="assets/images/field-test-ground-station-scene.png" alt="外场试飞与地面站支持" />
+            <div class="product-body">
+              <h3>外场试飞与地面站支持</h3>
+              <p>配套试飞视频、参数表、飞行日志和安全流程，让采购验证、课程展示和学生复盘更直观，适合 VTOL 与定制固定翼项目。</p>
+              <div class="tag-line"><span class="tag">地面站</span><span class="tag">参数调试</span><span class="tag">日志复盘</span></div>
+              <ul class="product-notes">
+                <li>试飞前：重心、舵向、拉力、功耗、电池、结构固定、返航高度和安全检查。</li>
+                <li>试飞中：首飞、调参、航线验证、故障记录、地面站遥测和飞行视频采集。</li>
+                <li>试飞后：基于日志和观察结果输出可靠性、性能参数和下一版改进建议。</li>
+              </ul>
+              <div class="product-extra">
+                <span><strong>试飞流程</strong>重心检查、动力测试、模式确认、日志回收。</span>
+                <span><strong>教学复盘</strong>把遥测、视频和参数变化转化为课堂案例。</span>
+                <span><strong>项目支持</strong>适合竞赛备赛、科研样机和课程验收。</span>
+                <span><strong>安全管控</strong>场地评估、应急流程、风险点记录。</span>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="page-footer"><span>每页 2 个产品</span><span>VTOL / field test</span></div>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="content">
+        <div class="brand-row"><div class="brand"><img src="assets/images/brand/tianyuan-lab-logo.png" alt="" />实况页</div><span class="page-num">08 实况照片</span></div>
+        <p class="kicker">Live Scenes</p>
+        <h2>从实验室工作台到大学竞赛现场</h2>
+        <p class="section-intro">实况照片记录了天鸢实验室从航模制作、结构调试、展览展示、专家指导到竞赛实践的真实积累。</p>
+        <div class="gallery">
+          <div class="gallery-tile wide"><img src="天鸢实验室/各种各样的航模.jpg" alt="各种各样的航模" /><div class="gallery-note">多类型航模积累：固定翼、轻木结构、多旋翼与启蒙模型。</div></div>
+          <div class="gallery-tile mid"><img src="天鸢实验室/专家指导项目.jpg" alt="专家指导项目" /><div class="gallery-note">专家指导项目：从方案讨论到结构细节的工程评审。</div></div>
+          <div class="gallery-tile mid"><img src="天鸢实验室/大型无人机调试实践.png" alt="大型无人机调试实践" /><div class="gallery-note">大型无人机调试：结构、动力、线束与飞控联调。</div></div>
+          <div class="gallery-tile banner"><img src="天鸢实验室/交科赛参赛实况.jpg" alt="交科赛参赛实况" /><div class="gallery-note">交科赛参赛实况：把作品带到任务现场接受验证。</div></div>
+          <div class="gallery-tile mid"><img src="天鸢实验室/大学生飞行器设计大赛现场.jpg" alt="大学生飞行器设计大赛现场" /><div class="gallery-note">大学生飞行器设计大赛现场：竞赛训练与飞行器任务实践。</div></div>
+          <div class="gallery-tile mid"><img src="天鸢实验室/大学无人机航模展览天鸢实验室.png" alt="大学无人机航模展览" /><div class="gallery-note">大学航模展览：面向师生展示真实作品与课程能力。</div></div>
+          <div class="gallery-tile mid"><img src="天鸢实验室/天鸢实验室早期实景.png" alt="天鸢实验室早期实景" /><div class="gallery-note">早期实验室实景：工具、材料、调试过程都在现场。</div></div>
+          <div class="gallery-tile mid"><img src="天鸢实验室/实验室作品-环形翼无人机.jpg" alt="实验室作品环形翼无人机" /><div class="gallery-note">环形翼无人机作品：特殊构型探索与展示。</div></div>
+        </div>
+        <div class="page-footer"><span>实况照片尽量完整使用</span><span>lab / competition</span></div>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="content">
+        <div class="brand-row"><div class="brand"><img src="assets/images/brand/tianyuan-lab-logo.png" alt="" />实况页</div><span class="page-num">09 实况照片</span></div>
+        <p class="kicker">Hands-on Practice</p>
+        <h2>制作、展示、科普与结构细节</h2>
+        <p class="section-intro">我们重视“看得见的工程过程”：从轻木机翼内部、纸飞机活动，到小学科普、校际交流、宣传片拍摄和团队合照。</p>
+        <div class="gallery">
+          <div class="gallery-tile mid"><img src="天鸢实验室/无人机轻木机翼内部.png" alt="无人机轻木机翼内部" /><div class="gallery-note">轻木机翼内部：结构受力、梁肋布局与制作工艺。</div></div>
+          <div class="gallery-tile banner"><img src="天鸢实验室/团队制作的5m2翼展轻木航模大载重任务载荷投放飞机.jpg" alt="团队制作的大载重任务飞机" /><div class="gallery-note">团队制作的 5m² 翼展轻木大载重任务载荷投放飞机。</div></div>
+          <div class="gallery-tile mid"><img src="天鸢实验室/认真制作机翼.jpg" alt="认真制作机翼" /><div class="gallery-note">认真制作机翼：从材料处理到结构成型的动手过程。</div></div>
+          <div class="gallery-tile mid"><img src="天鸢实验室/团队制作的纸飞机.png" alt="团队制作的纸飞机" /><div class="gallery-note">纸飞机与基础航模：适合青少年启蒙和结构理解。</div></div>
+          <div class="gallery-tile tall"><img src="天鸢实验室/航模讲解.jpg" alt="航模讲解" /><div class="gallery-note">航模讲解：把气动、结构和安全规则讲给学生。</div></div>
+          <div class="gallery-tile mid"><img src="天鸢实验室/实验室成员在小学表演参加活动.JPG" alt="实验室成员在小学表演参加活动" /><div class="gallery-note">小学活动现场：把航空科技带到更年轻的学生身边。</div></div>
+          <div class="gallery-tile mid"><img src="天鸢实验室/团队前往行远小学讲解航空知识.jpg" alt="团队前往行远小学讲解航空知识" /><div class="gallery-note">行远小学航空知识讲解：研学与科普实践。</div></div>
+          <div class="gallery-tile mid"><img src="天鸢实验室/行远小学科普介绍活动照片.jpg" alt="行远小学科普介绍活动" /><div class="gallery-note">科普介绍活动：面向中小学生的低门槛航空启蒙。</div></div>
+          <div class="gallery-tile mid"><img src="天鸢实验室/无人机试玩.jpg" alt="无人机试玩" /><div class="gallery-note">无人机试玩：在安全边界内建立操控兴趣。</div></div>
+        </div>
+        <div class="page-footer"><span>9 张实验室实拍已全部使用</span><span>making / outreach</span></div>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="content">
+        <div class="brand-row"><div class="brand"><img src="assets/images/brand/tianyuan-lab-logo.png" alt="" />星鸢计划</div><span class="page-num">10 研学计划</span></div>
+        <p class="kicker">Study Tour Program</p>
+        <h2>重庆青少年无人机研学营</h2>
+        <p class="section-intro">面向重庆地区中小学生的寒暑假无人机营与周末小课时。课程覆盖拼装、调试、飞行、维修、编程、安全意识和成果展示。</p>
+        <div class="split">
+          <div class="study-grid">
+            <img src="assets/images/study-tour/study-tour-workshop-overview.png" alt="研学工作坊" />
+            <img src="assets/images/study-tour/study-tour-assembly-debug-class.png" alt="无人机装配调试课堂" />
+            <img src="assets/images/study-tour/study-tour-outdoor-overview.png" alt="户外无人机研学" />
+            <img src="assets/images/study-tour/study-tour-outdoor-flight-practice.png" alt="户外飞行实践" />
+          </div>
+          <div class="info-stack">
+            <div class="info-box"><h3>寒暑假集中营</h3><p>暑假 7 天四旋翼无人机营、暑假固定翼航模训练营与寒假综合短训营，适合集中完成结构认知、飞控调试、安全飞行和课程作品展示。</p></div>
+            <div class="info-box"><h3>周末小课时</h3><p>面向重庆本地学生、学校社团和家长小组，提供多旋翼小课时、固定翼航模课、半日/一日团体研学和定制主题课程。</p></div>
+            <div class="info-box"><h3>孩子会获得什么</h3><ul><li>理解无人机结构、动力、电池、飞控和遥控链路。</li><li>完成装配、标定、飞行任务与维修复盘。</li><li>形成课程记录、飞行任务卡、作品展示或学习报告。</li></ul></div>
+          </div>
+        </div>
+        <div class="page-footer"><span>星鸢计划</span><span>拼装 / 调试 / 飞行 / 维修 / 展示</span></div>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="content">
+        <div class="brand-row"><div class="brand"><img src="assets/images/brand/tianyuan-lab-logo.png" alt="" />来源于</div><span class="page-num">11 团队来源</span></div>
+        <p class="kicker">Our Origin</p>
+        <h2>来源于重庆交通大学学生团队，扎根于航模与无人机实践。</h2>
+        <p class="section-intro">天鸢实验室的能力来自长期的一线制作、调试、试飞和竞赛训练。我们熟悉从低成本航模启蒙到高校级无人机样机验证的完整链路。</p>
+        <div class="origin-grid">
+          <div class="info-stack">
+            <div class="info-box"><h3>重庆交通大学学生团队</h3><p>团队来源于重庆交通大学学生团队，在航模制作、无人机装调、固定翼样机和教学产品方向持续积累。</p></div>
+            <div class="info-box"><h3>扎根于航模与无人机</h3><p>我们相信真实工程教育必须回到动手：切材料、做结构、查线束、调参数、看日志、复盘试飞，每一步都转化为课程与产品能力。</p></div>
+            <div class="info-box"><h3>专业经验与竞赛积累</h3><p>团队参与过 CADC 与 CUADC 等大学生飞行器设计类赛事，熟悉载荷任务、固定翼结构、试飞流程和竞赛项目组织。</p></div>
+            <div class="info-box"><h3>服务方向</h3><ul><li>高校与职业院校无人机课程建设。</li><li>青少年航空科技研学与社团活动。</li><li>固定翼、VTOL、多旋翼样机与竞赛训练支持。</li></ul></div>
+          </div>
+          <div class="origin-photo-stack">
+            <img class="wide" src="天鸢实验室/大学生飞行器设计大赛现场.jpg" alt="大学生飞行器设计大赛现场" />
+            <img src="天鸢实验室/江津中学交流.jpg" alt="江津中学交流" />
+            <img src="天鸢实验室/航空楼顶合照.jpg" alt="航空楼顶合照" />
+            <img src="天鸢实验室/参加教师运动会.jpg" alt="参加教师运动会" />
+            <img src="天鸢实验室/无人机轻木机翼内部.png" alt="轻木机翼内部" />
+            <img class="wide" src="天鸢实验室/国际合作友人联合拍摄宣传片.jpg" alt="国际合作友人联合拍摄宣传片" />
+          </div>
+        </div>
+        <div class="page-footer"><span>来源于重庆交通大学学生团队</span><span>CADC / CUADC / 航模与无人机</span></div>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="content">
+        <div class="brand-row"><div class="brand"><img src="assets/images/brand/tianyuan-lab-logo.png" alt="" />联系我们</div><span class="page-num">12 最后一页</span></div>
+        <p class="kicker">Contact</p>
+        <h2>欢迎交流产品采购、课程建设、研学合作与投资项目。</h2>
+        <p class="section-intro">我们正在寻求学校课程、机构研学、实验室建设、无人机产品定制和投资合作机会。</p>
+        <div class="contact-layout">
+          <div class="contact-collage">
+            <img class="wide" src="assets/images/home/scene-competition-research.png" alt="竞赛与科研场景" />
+            <img src="天鸢实验室/航空楼顶合照.jpg" alt="航空楼顶合照" />
+            <img src="天鸢实验室/国际合作友人联合拍摄宣传片.jpg" alt="国际合作宣传片拍摄" />
+            <img src="天鸢实验室/江津中学交流.jpg" alt="江津中学交流" />
+            <img src="天鸢实验室/行远小学科普介绍活动照片.jpg" alt="行远小学科普介绍活动" />
+          </div>
+          <div class="contact-card">
+            <div class="contact-item"><span>官网</span><strong>www.tianyuan.space</strong></div>
+            <div class="contact-item"><span>商务邮箱</span><strong>acgtrcaker@qq.com</strong></div>
+            <div class="contact-item"><span>交流微信</span><strong>Snownekoer</strong></div>
+            <div class="contact-item"><span>地址</span><strong>重庆市江津区福星大道建宇牛津3栋</strong></div>
+            <div class="info-box">
+              <h3>合作范围</h3>
+              <ul>
+                <li>教育无人机产品采购与课程包交付。</li>
+                <li>无人机实验室安全方案与虚拟仿真实训室。</li>
+                <li>重庆青少年星鸢计划研学与学校团体活动。</li>
+                <li>固定翼、VTOL 与竞赛项目定制开发。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="page-footer"><span>天鸢实验室</span><span>让真实航空科技进入课堂</span></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
