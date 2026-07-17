@@ -22,6 +22,26 @@ body {
   background: var(--bg);
   line-height: 1.65;
 }
+body::after {
+  content: "商务咨询项目合作采购-\A扫码微信咨询";
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 100;
+  width: 180px;
+  padding: 14px 12px 205px;
+  border: 1px solid rgba(200, 208, 218, 0.92);
+  border-radius: 20px;
+  background: #fff url("assets/images/brand/wechat-business-qr.jpg") no-repeat center bottom 14px / 172px auto;
+  box-shadow: 0 18px 48px rgba(16, 24, 40, 0.2);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 760;
+  line-height: 1.45;
+  text-align: center;
+  white-space: pre-line;
+  pointer-events: none;
+}
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; display: block; }
 
@@ -419,6 +439,18 @@ h3 { font-size: 24px; }
   }
 }
 @media (max-width: 640px) {
+  body::after {
+    right: 10px;
+    bottom: 10px;
+    width: 184px;
+    padding: 11px 8px 200px;
+    border-radius: 15px;
+    background-position: center bottom 8px;
+    background-size: 172px auto;
+    box-shadow: 0 12px 30px rgba(16, 24, 40, 0.18);
+    font-size: 12px;
+    line-height: 1.35;
+  }
   .hero-grid { min-height: auto; }
   .hero-grid .hero-copy { padding-top: 46px; }
   h1 { font-size: clamp(40px, 12vw, 58px); white-space: normal; }
@@ -429,4 +461,8 @@ h3 { font-size: 24px; }
   .image-card img, .scene-card img { height: 300px; }
   .wide-product img { height: 360px; }
   .responsibility-panel { padding-top: 72px; padding-bottom: 72px; }
+}
+
+@media print {
+  body::after { display: none; }
 }
