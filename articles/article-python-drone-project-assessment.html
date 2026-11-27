@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="../assets/images/brand/tianyuan-lab-logo.png" />
+  <title>Python 无人机实训成果如何评价：用代码、日志与实验报告呈现学习｜天鸢实验室</title>
+  <meta name="description" content="介绍 Python 无人机课程与高校实训的成果评价方法，包括任务验收条件、完成率与到点误差、原始日志、重复实验、评分维度、个人贡献和同伴复现，让教学成果有据可查。" />
+  <meta name="keywords" content="无人机实训评价,Python项目评价,无人机教学成果,实验报告,无人机日志分析,项目式教学,天鸢T-1" />
+  <link rel="canonical" href="https://www.tianyuan.space/articles/article-python-drone-project-assessment.html" />
+  <meta property="og:title" content="Python 无人机实训成果如何评价：用代码、日志与实验报告呈现学习" />
+  <meta property="og:description" content="从任务定义到同伴复现，用一条完整证据链评价无人机编程项目。" />
+  <meta property="og:type" content="article" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="programming-page">
+  <!--#nav-->
+  <main>
+    <article class="section article-detail programming-article">
+      <a class="article-back" href="../articles.html">← 返回文章列表</a>
+      <h1>Python 无人机实训成果如何评价：用代码、日志与实验报告呈现学习</h1>
+      <p class="lead">无人机编程项目包含规划、执行、观察与修正多个环节。把这些过程留下来，教师才能判断学生掌握了哪些知识、如何处理问题，以及结果能否在相同条件下复现。清楚的评价标准也能帮助学生安排开发与验证工作。</p>
+
+      <h2>先把任务写成可以验收的条件</h2>
+      <p>项目开始时，师生应共同明确运行环境、路线参数、坐标定义、结束状态和异常处理规则。例如，SITL 矩形航线项目可以约定：读取有效状态后开始任务，依次处理目标点，满足预先声明的到达条件后进入下一段，完整记录任务结果。</p>
+      <p>到达条件需要与教学环境相匹配，并在实验前固定。验收时检查程序是否正确使用这些条件、是否记录真实状态。位置容差是任务判断阈值，分析报告中还应说明定位方式、采样时间和数据有效性，帮助读者理解结果。</p>
+      <p>中学阶段可以重点评价坐标图、参数解释和实验记录；高校阶段可以进一步评价接口设计、异常路径与复现文档。任务难度与评分重点应共同公布，使学生能够把时间投入课程真正要求的能力。</p>
+
+      <h2>把需求、代码与记录连接起来</h2>
+      <p>一份有说服力的项目材料，应能沿着“需求—模型—实现—记录—结论”逐步追查。需求说明路线与约束，模型说明坐标和状态转换，代码实现判断逻辑，日志记录运行过程，报告解释结果。各部分使用同一组参数和版本，材料之间才容易核对。</p>
+      <p>例如，报告写“到达航点后保持一段时间”，就应能在代码中找到对应条件，在日志中找到进入与离开该阶段的时间。若报告声称程序能够处理状态超时，则应提供在仿真或日志回放中验证这一行为的记录。</p>
+      <p>项目包可以统一包含任务说明、环境与依赖清单、配置、代码、原始日志、分析脚本和结果图。原始记录保留完整，分析脚本负责筛选和计算，教师就能复查图表是怎样生成的。</p>
+
+      <h2>指标定义要与测量条件一致</h2>
+      <div class="article-table-scroll" role="region" aria-label="无人机编程项目评价指标定义" tabindex="0">
+        <table class="spec-table">
+          <thead><tr><th scope="col">指标</th><th scope="col">建议定义</th><th scope="col">报告应同时说明</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">任务完成情况</th><td>按预先声明的全部条件，逐次标记完成、终止或异常。</td><td>每次结果及原因，统计包含的运行次数。</td></tr>
+            <tr><th scope="row">航线执行时间</th><td>从首个航点目标发出，到最后航点满足到达条件的时间差。</td><td>起飞与降落另行记录，保持各次计时边界一致。</td></tr>
+            <tr><th scope="row">到点水平误差</th><td>在到达判定时，用同一坐标系中的实际位置与目标位置计算距离。</td><td>所用时间戳、定位来源、采样间隔及缺失数据。</td></tr>
+            <tr><th scope="row">异常处理表现</th><td>在仿真或回放中触发指定条件，核对状态转换与退出记录。</td><td>触发方法、预期行为、观察结果和响应时间。</td></tr>
+            <tr><th scope="row">复现情况</th><td>另一位同学按提交文档，在相同配置下重新运行。</td><td>环境差异、遇到的问题及补充说明。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>在本地北向、东向坐标下，到点水平误差可写为 <code>e = sqrt((N - N_target)^2 + (E - E_target)^2)</code>。计算时，实际位置应对应此次判定使用的有效样本，目标位置应对应当前航点。高度误差可以单独统计，避免混淆水平与垂直表现。</p>
+      <p>若开展了 5 次任务，其中 3 次满足全部条件，应如实报告 3/5，并逐项说明另外两次的情况。有限次数的课堂实验主要用来分析问题和比较方案，报告应保留运行条件与样本数量，让读者判断结论的适用范围。</p>
+
+      <h2>用对照实验解释一次改进</h2>
+      <p>学生修改算法或参数后，可以先提出一个具体假设，例如降低目标速度是否会改变转弯附近的跟踪表现。随后固定路线、飞控设置、到达条件和统计方法，分别记录修改前后的多次运行。结果应同时呈现完成情况、耗时和误差，避免只观察其中一个指标。</p>
+      <p>如果日志出现数据缺口，图中应标明缺失区间，分析时说明哪些指标无法可靠计算。若程序版本或实验环境中途变化，应分开标注。诚实处理不完整数据，能让结论更容易核验，也能帮助下一轮实验改进记录方法。</p>
+      <p>适合课堂的改进规模可以很小：补全一个输入检查、修正坐标方向、增加超时判断，或让日志明确区分命令确认与目标到达。只要能说明问题、实现变化并提供验证记录，就形成了一次完整的工程改进。</p>
+
+      <h2>一份可调整的百分制评价示例</h2>
+      <p>以下权重用于教学设计讨论，教师应根据课程目标调整。中学可以增加模型解释与学习过程的比重，高校可以提高接口实现、异常验证与复现要求。</p>
+      <div class="article-table-scroll" role="region" aria-label="Python 无人机项目百分制评分示例" tabindex="0">
+        <table class="spec-table">
+          <thead><tr><th scope="col">评价维度</th><th scope="col">示例分值</th><th scope="col">检查重点</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">需求与验收</th><td>10 分</td><td>目标、运行条件与完成标准是否明确。</td></tr>
+            <tr><th scope="row">模型与方案</th><td>15 分</td><td>单位、坐标、模块分工与状态关系是否一致。</td></tr>
+            <tr><th scope="row">程序实现</th><td>25 分</td><td>代码是否实现既定需求，关键判断能否解释。</td></tr>
+            <tr><th scope="row">验证与分析</th><td>25 分</td><td>正常与异常过程是否有证据，结论是否得到数据支持。</td></tr>
+            <tr><th scope="row">文档与复现</th><td>15 分</td><td>配置、依赖、日志与运行步骤是否完整可用。</td></tr>
+            <tr><th scope="row">个人贡献与协作</th><td>10 分</td><td>个人修改、角色轮换与独立讲解是否有记录。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>每个维度还应给出具体等级描述。例如“验证与分析”可以检查是否保留原始记录、是否覆盖约定异常、是否使用一致指标、是否说明数据局限。学生能够据此自查，教师之间也更容易保持评分一致。</p>
+
+      <h2>用独立解释与同伴复现检查理解</h2>
+      <p>小组汇报后，可以请每位学生独立解释一段自己负责的代码，再完成一个小变化任务，例如调整路线参数、解释数据过期时的处理，或从日志中定位一次未完成任务。任务应与已学内容相符，并给出相近的完成条件。</p>
+      <p>同伴复现则关注项目是否容易交接。另一组按文档运行时，将缺少的依赖、未说明的参数和不一致的路径记录下来，原组据此修订。复现过程既能评价技术文档，也能训练学生站在使用者角度说明系统。</p>
+
+      <h2>让评价结果用于下一轮教学</h2>
+      <p>课程结束后，教师可以汇总各维度的共性问题：坐标理解薄弱时增加几何练习，异常记录不足时增加仿真实验，个人贡献难以识别时调整课堂分工。评价材料因此成为改进课程的依据。</p>
+      <p>这种做法与<a href="https://www.moe.gov.cn/srcsite/A08/moe_742/s3860/201810/t20181017_351890.html">卓越工程师教育培养计划 2.0 意见</a>所强调的产出导向、关注学习成效和持续改进相衔接。课程建设可以结合<a href="article-python-drone-curriculum-design.html">分层课程设计</a>安排阶段成果，再把评价标准嵌入日常活动。</p>
+
+      <aside class="article-product-note" aria-label="配套教学平台"><p>如需为课程实训和项目验收配置开发平台，可以看看 <a href="../products/t1.html">天鸢 T-1 Python 编程无人机</a>，向工程师说明教学目标、硬件性能与载荷要求，选择适合课程的配置。</p></aside>
+    </article>
+  </main>
+  <!--#footer-->
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="../assets/images/brand/tianyuan-lab-logo.png" />
+  <title>Python 无人机二次开发架构：树莓派、MAVLink 与飞控如何分工｜天鸢实验室</title>
+  <meta name="description" content="结合 pyhton-drone 的源码结构，介绍电脑、树莓派与 Pixhawk 飞控的分工，以及航线规划、pymavlink/DroneKit 执行层、导航检查、日志和部署模块的组织方式。" />
+  <meta name="keywords" content="Python无人机二次开发,无人机控制架构,树莓派无人机,Pixhawk,MAVLink,pymavlink,DroneKit,天鸢T-1" />
+  <link rel="canonical" href="https://www.tianyuan.space/articles/article-python-drone-development-architecture.html" />
+  <meta property="og:title" content="Python 无人机二次开发架构：树莓派、MAVLink 与飞控如何分工" />
+  <meta property="og:description" content="从硬件分工到源码模块，理解一套可扩展的 Python 无人机任务系统。" />
+  <meta property="og:type" content="article" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="programming-page">
+  <!--#nav-->
+  <main>
+    <article class="section article-detail programming-article">
+      <a class="article-back" href="../articles.html">← 返回文章列表</a>
+      <h1>Python 无人机二次开发架构：树莓派、MAVLink 与飞控如何分工</h1>
+      <p class="lead">二次开发需要明确任务决策、通信和飞行控制的边界。pyhton-drone 把共享航线、导航检查与两套执行实现组织在一起，适合用来学习这些模块如何协作。</p>
+
+      <h2>先看硬件与数据的流向</h2>
+      <ol class="article-architecture" aria-label="电脑、树莓派与飞控的分工">
+        <li><strong>电脑与地面站</strong><span>编写程序、运行 SITL、通过 SSH 部署与调试。</span></li>
+        <li><strong>树莓派</strong><span>运行 Python 任务，处理遥测、目标点和任务日志。</span></li>
+        <li><strong>Pixhawk 飞控</strong><span>运行 ArduPilot，完成状态估计、姿态与位置控制。</span></li>
+      </ol>
+      <p>电脑通过 SSH 管理树莓派上的程序；树莓派再通过串口链路与飞控交换 MAVLink 消息。开发阶段也可以让电脑上的 Python 程序直接连接本机 SITL，用仿真飞控验证任务逻辑。</p>
+      <p>SSH 提供登录、文件传输和进程管理，MAVLink 承载飞控状态与控制目标。区分这两条链路，排查问题时就能先判断是程序没有启动，还是程序启动后没有获得飞控数据。</p>
+
+      <h2>源码如何拆分</h2>
+      <div class="article-table-scroll" role="region" aria-label="二次开发模块分工表" tabindex="0">
+        <table class="spec-table">
+          <thead><tr><th scope="col">模块</th><th scope="col">项目文件</th><th scope="col">负责的事情</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">命令入口</th><td><code>pymavlink_flight.py</code><br /><code>dronekit_flight.py</code></td><td>转入同目录对应的 <code>*_right10.py</code> 执行逻辑，保留原入口兼容性。</td></tr>
+            <tr><th scope="row">任务与几何</th><td><code>flight_paths.py</code></td><td>解析参数，生成前 / 右偏移，将航线变换为本地 NED 目标。</td></tr>
+            <tr><th scope="row">执行与通信</th><td><code>pymavlink_right10.py</code><br /><code>dronekit_right10.py</code></td><td>连接飞控，处理模式、解锁、起飞、航点跟踪、降落及确认消息。</td></tr>
+            <tr><th scope="row">导航检查与记录</th><td><code>flight_safety.py</code></td><td>检查航向与遥测新鲜度，统一位置消息字段，记录 JSONL 任务日志。</td></tr>
+            <tr><th scope="row">设备与运行环境</th><td><code>check_fc.py</code><br /><code>run.sh</code></td><td>检测实际飞控，保存连接配置，选择环境与任务入口。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>这种结构让同一组航线参数能够分别交给两套执行实现。修改圆形或八字的几何逻辑时，可以集中修改规划模块；调整消息处理与连接行为时，则进入相应的执行文件。</p>
+
+      <h2>pymavlink 与 DroneKit 的区别</h2>
+      <p>pymavlink 实现显式接收消息、维护最新状态并发送协议命令，适合学习消息字段、目标系统编号和命令确认机制。DroneKit 实现使用车辆对象读取模式与解锁状态，同时监听原始消息；在项目的部分控制环节，它也会构造 MAVLink 消息。</p>
+      <p>两套实现中的“到达目标”最终都依赖遥测判断。代码发出一个目标后，仍要观察飞控模式、位置、速度与超时状态，才能决定是否继续。对 ACK 的确认也要和实际运动结果分开理解：命令被接受后，还需继续判断任务是否完成。</p>
+
+      <h2>导航检查应进入执行流程</h2>
+      <p>项目的 <code>NavigationGuard</code> 会在解锁前收集稳定航向，起飞后检查更新的位置与姿态数据，并在任务过程中监测航向异常。执行层的等待循环会调用这些检查，因此检查结果能直接影响任务是否继续。</p>
+      <p>异常退出时，程序会尊重遥控接管或飞控故障保护已经切换的模式；只有连接和状态条件仍满足时才尝试请求 LAND。这种设计给二次开发提供了明确边界：新增算法不能绕过既有状态检查，也不应覆盖已经生效的接管动作。</p>
+
+      <h2>怎样接入自己的算法或载荷</h2>
+      <p>可以先把新功能的输出定义为清晰的数据，例如一个目标位置、一次载荷动作请求或任务完成信号，再由任务层检查条件并调用执行层。视觉识别、传感器处理与载荷控制属于可继续扩展的方向，当前航线示例主要实现的是位置目标任务。</p>
+      <p>开发时还要保留数据时间戳、坐标系、失效条件与记录方式。这样更换传感器或控制接口后，仍能沿着“输入数据—任务决策—飞控目标—遥测结果”检查每一步。</p>
+      <p>继续阅读：<a href="article-python-drone-flight-paths.html">七种航线、坐标系与状态反馈</a>。</p>
+      <aside class="article-product-note" aria-label="配套教学平台"><p>如需搭建 Python 二次开发与嵌入式实训平台，可以看看 <a href="../products/t1.html">天鸢 T-1 Python 编程无人机</a>，并结合算法算力、接口与载荷需求咨询工程师。</p></aside>
+    </article>
+  </main>
+  <!--#footer-->
+</body>
+</html>

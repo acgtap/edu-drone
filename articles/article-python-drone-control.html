@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="../assets/images/brand/tianyuan-lab-logo.png" />
+  <title>Python 如何控制无人机：从连接飞控到自主航线｜天鸢实验室</title>
+  <meta name="description" content="以 pyhton-drone 项目为例，介绍 Python 通过 MAVLink 控制 ArduPilot 无人机的流程，包括心跳读取、pymavlink 与 DroneKit、航线预览、SITL 悬停任务和状态反馈。" />
+  <meta name="keywords" content="Python控制无人机,Python编程无人机,pymavlink,DroneKit,MAVLink,ArduPilot,SITL,天鸢T-1" />
+  <link rel="canonical" href="https://www.tianyuan.space/articles/article-python-drone-control.html" />
+  <meta property="og:title" content="Python 如何控制无人机：从连接飞控到自主航线" />
+  <meta property="og:description" content="从一条飞控心跳开始，理解 Python 指令、飞控状态与自主飞行任务之间的关系。" />
+  <meta property="og:type" content="article" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="programming-page">
+  <!--#nav-->
+  <main>
+    <article class="section article-detail programming-article">
+      <a class="article-back" href="../articles.html">← 返回文章列表</a>
+      <h1>Python 如何控制无人机：从连接飞控到自主航线</h1>
+      <p class="lead">Python 程序把“飞到哪里、保持多久、何时结束”表达为任务，再通过飞控状态判断任务是否完成。pyhton-drone 项目展示了这条从代码到飞行目标的开发路径。</p>
+
+      <h2>Python 与飞控分别负责什么</h2>
+      <p>在这个项目中，Python 程序运行于电脑或树莓派，飞控使用 ArduPilot。两者通过 MAVLink 交换消息：程序读取姿态、位置和模式，向飞控发送起飞、位置目标或降落请求；飞控继续负责姿态稳定、位置控制与电机输出。</p>
+      <p>项目提供 pymavlink 和 DroneKit 两套实现。前者直接处理 MAVLink 消息与命令，后者提供车辆对象和消息监听接口。两套实现共用航线规划与导航检查模块，便于对照学习同一个任务如何通过不同接口执行。</p>
+
+      <h2>第一步：读取一条飞控心跳</h2>
+      <p>先按项目的 SITL 说明准备本机仿真环境与 Python 虚拟环境，再连接 <code>tcp:127.0.0.1:5760</code>。下面是一个只读取消息的入门片段，可以观察系统编号和飞行模式。</p>
+      <pre aria-label="Python 读取仿真飞控心跳"><code>from pymavlink import mavutil
+
+link = mavutil.mavlink_connection("tcp:127.0.0.1:5760")
+try:
+    heartbeat = link.recv_match(
+        type="HEARTBEAT", blocking=True, timeout=10
+    )
+    if heartbeat is None:
+        raise TimeoutError("未收到飞控心跳")
+    if heartbeat.autopilot != mavutil.mavlink.MAV_AUTOPILOT_ARDUPILOTMEGA:
+        raise RuntimeError("请确认连接至目标 ArduPilot 飞控")
+    print("系统编号：", heartbeat.get_srcSystem())
+    print("当前模式：", mavutil.mode_string_v10(heartbeat))
+finally:
+    link.close()</code></pre>
+      <p>收到心跳说明程序已经获得通信数据。进入完整飞行任务前，还要确认目标飞控、定位数据、姿态状态和解锁条件；项目的正式入口为此设置了独立的检查步骤。</p>
+
+      <h2>一次任务如何完成</h2>
+      <ol class="article-task-flow" aria-label="Python 飞行任务流程">
+        <li>连接与检查</li><li>记录参考航向</li><li>切换 GUIDED 并起飞</li><li>跟踪航点与悬停</li><li>LAND 并等待上锁</li>
+      </ol>
+      <p><code>examples/pymavlink_flight.py</code> 和 <code>examples/dronekit_flight.py</code> 是推荐命令入口。实际任务逻辑会持续读取遥测，核对指令确认、飞行模式及目标距离；到达条件满足后才进入下一阶段。完整任务还包含超时处理和逐次飞行记录。</p>
+
+      <h2>先预览航线，再运行本机仿真任务</h2>
+      <p>在项目根目录的 PowerShell 中，可以先打印一个圆形航线的参数与前 / 右偏移。<code>--dry-run</code> 会在建立连接前返回，适合检查航线形状和尺寸。</p>
+      <pre aria-label="圆形航线离线预览命令"><code>.\.venv\Scripts\python.exe examples\pymavlink_flight.py --pattern circle --radius 2 --samples 16 --altitude 3 --speed 1 --dry-run</code></pre>
+      <p>准备好本机 SITL 后，下面的命令会在回环地址上的仿真器中执行起飞、悬停与降落。<code>--altitude 3</code> 表示相对 home 的目标高度，<code>--hold 3</code> 表示到达后保持 3 秒。</p>
+      <pre aria-label="本机 SITL 悬停任务命令"><code>.\.venv\Scripts\python.exe examples\pymavlink_flight.py --connect tcp:127.0.0.1:5760 --pattern hover --altitude 3 --speed 1 --hold 3</code></pre>
+      <p>学习时可以先改变悬停时长，再比较不同航线的参数与日志。每次只运行一个控制任务，并等待降落与自动上锁完成后再开始下一次实验。迁移到实机时，需另行确认设备连接、定位、场地与遥控接管条件。</p>
+
+      <h2>下一步：把一个任务变成可扩展程序</h2>
+      <p>当连接、状态读取和基础任务已经清楚，就可以进一步拆分航线规划、指令发送、状态判断与日志记录。新的识别算法或载荷动作可以作为后续开发模块接入，由任务逻辑决定何时使用它们。</p>
+      <p>继续阅读：<a href="article-python-drone-development-architecture.html">Python 无人机二次开发的控制架构</a>。</p>
+      <aside class="article-product-note" aria-label="配套教学平台"><p>如需把 Python 控制用于课程与实训，可以看看 <a href="../products/t1.html">天鸢 T-1 Python 编程无人机</a>，按教学内容与项目需求选择硬件和载荷配置。</p></aside>
+    </article>
+  </main>
+  <!--#footer-->
+</body>
+</html>

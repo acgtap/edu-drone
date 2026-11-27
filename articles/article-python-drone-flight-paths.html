@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="../assets/images/brand/tianyuan-lab-logo.png" />
+  <title>Python 无人机航线开发：七种航线、坐标系与状态反馈｜天鸢实验室</title>
+  <meta name="description" content="解读 pyhton-drone 的七种航线、前右偏移到 LOCAL_NED 的转换、参考航向保持、航点到达判断和速度设置顺序，介绍 Python 无人机航线二次开发的关键细节。" />
+  <meta name="keywords" content="Python无人机航线,无人机坐标系,LOCAL_NED,航向保持,航点规划,pymavlink,DroneKit,天鸢T-1" />
+  <link rel="canonical" href="https://www.tianyuan.space/articles/article-python-drone-flight-paths.html" />
+  <meta property="og:title" content="Python 无人机航线开发：七种航线、坐标系与状态反馈" />
+  <meta property="og:description" content="解释航点如何生成、方向如何定义，以及程序怎样根据遥测推进任务。" />
+  <meta property="og:type" content="article" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="programming-page">
+  <!--#nav-->
+  <main>
+    <article class="section article-detail programming-article">
+      <a class="article-back" href="../articles.html">← 返回文章列表</a>
+      <h1>Python 无人机航线开发：七种航线、坐标系与状态反馈</h1>
+      <p class="lead">“向右飞 10 米”需要先定义右方、起点和到达条件。pyhton-drone 用统一的前 / 右偏移描述航线，再转换为飞控本地坐标，适合用来学习位置任务的实现过程。</p>
+
+      <h2>七种航线分别由哪些参数决定</h2>
+      <div class="article-table-scroll" role="region" aria-label="项目七种航线与参数" tabindex="0">
+        <table class="spec-table">
+          <thead><tr><th scope="col">航线</th><th scope="col">主要参数</th><th scope="col">路径含义</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">向右平移 <code>right</code></th><td><code>--distance</code></td><td>从原点向航线右侧移动，在移动后的终点降落。</td></tr>
+            <tr><th scope="row">圆形 <code>circle</code></th><td><code>--radius</code>、<code>--samples</code></td><td>起点在圆周，圆心位于原点右侧，完成后回到原点。</td></tr>
+            <tr><th scope="row">八字 <code>eight</code></th><td><code>--length</code>、<code>--width</code>、<code>--samples</code></td><td>从中心交点开始，长度与宽度分别表示前向和侧向总跨度。</td></tr>
+            <tr><th scope="row">正方形 <code>square</code></th><td><code>--length</code></td><td>从一角出发，依次向前、右、后、左闭合。</td></tr>
+            <tr><th scope="row">矩形 <code>rectangle</code></th><td><code>--length</code>、<code>--width</code></td><td>分别指定前向长度和侧向宽度。</td></tr>
+            <tr><th scope="row">等边三角形 <code>triangle</code></th><td><code>--length</code></td><td>从原点沿前向边出发，第三个顶点位于右侧。</td></tr>
+            <tr><th scope="row">悬停 <code>hover</code></th><td><code>--hold</code></td><td>在起飞后捕获的原点保持，随后降落。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>闭合航线还可以设置圈数和反向遍历。项目中 <code>--length</code> 的默认值是 20 米，使用正方形或三角形时应明确写出需要的边长。航线的理想几何范围只描述目标中心路径，现场还要考虑机体、定位误差和接管余量。</p>
+
+      <h2>前 / 右偏移如何变成 NED 坐标</h2>
+      <p><code>offsets()</code> 先生成相对航线方向的前向、右向偏移。<code>targets()</code> 再按航线方向旋转，并加上起飞完成后捕获的本地原点。NED 的三个分量分别表示北、东、地向；该实现的平面航线保持捕获时的本地垂直分量。</p>
+      <pre aria-label="航线偏移到本地 NED 目标的换算关系"><code># theta 为航线前向相对北方顺时针的弧度
+north = north0 + forward * cos(theta) - right * sin(theta)
+east  = east0  + forward * sin(theta) + right * cos(theta)
+down  = down0</code></pre>
+      <p>例如，航线前向朝北时，向右对应东向；航线前向朝东时，向右对应南向。<code>--heading</code> 接收从北方顺时针计量的角度值，程序内部再转成弧度参与计算。</p>
+      <p>起飞参数 <code>--altitude</code> 则表示相对 home 的目标高度。理解代码时，要把这个目标与飞控本地原点中的 down 分量分别看待，不能直接把它们当成同一个数值。</p>
+
+      <h2>路径方向与机头方向各自保存</h2>
+      <p>项目会在解锁前记录稳定的参考航向，默认将其用作航线前向，并在后续航线中显式保持这一个机头方向。使用 <code>--heading</code> 时，改变的是路径旋转方向；保持的机头仍使用解锁前的参考值。</p>
+      <p>两套实现发送 <code>MAV_FRAME_LOCAL_NED</code> 的绝对位置目标，并附带参考 yaw。这样，同一个航点有固定的本地坐标，任务可以持续重发这一目标，同时根据遥测检查飞机是否接近它。</p>
+
+      <h2>到达条件由遥测决定</h2>
+      <p>在执行循环中，每个航点都要通过位置判断后才会推进。圆形和八字采用采样点构成折线近似，中间点的接受范围会结合相邻点距离收紧；多边形顶点和最终点还要检查实测速度，以判断飞机是否已经减速。</p>
+      <p>增加采样点可以提高几何分辨率，也会改变跟踪节奏。<code>--tolerance</code> 是程序判断到达的阈值，<code>--speed</code> 是请求的水平速度；这些参数的含义应结合飞控限制、实际遥测和轨迹记录理解。</p>
+
+      <h2>位置控制与速度设置的先后顺序</h2>
+      <p>项目的导航修复将过程分成几个步骤：先以当前位置作为带参考 yaw 的保持目标，读取位置目标反馈，确认位置控制已建立；等待位置、机头与速度满足出发条件后，再发送速度请求并等待接受确认，最后进入规划航线。</p>
+      <p>这个顺序处理了首次进入位置控制时限速可能被重新初始化的问题。它也说明，调用接口时除了参数本身，还要明确当前模式、控制子状态与指令确认的关系。</p>
+
+      <h2>做一个适合课堂的参数对照实验</h2>
+      <p>先使用离线预览对比不同半径、边长和方向的目标点，再在已准备好的 SITL 中逐项验证。一次只改变一个参数，并保留同一轮的规划与遥测记录，才能解释轨迹变化来自哪里。</p>
+      <pre aria-label="显式指定小尺寸圆形与八字的离线预览"><code>.\.venv\Scripts\python.exe examples\pymavlink_flight.py --pattern circle --radius 2 --samples 16 --altitude 3 --speed 1 --dry-run
+.\.venv\Scripts\python.exe examples\dronekit_flight.py --pattern eight --length 6 --width 3 --samples 16 --altitude 3 --speed 1 --dry-run</code></pre>
+      <p>继续阅读：<a href="article-python-drone-sitl-raspberry-pi.html">从 SITL 仿真到树莓派部署的验证路径</a>。</p>
+      <aside class="article-product-note" aria-label="配套教学平台"><p>如需开展 Python 航线规划、状态反馈与二次开发教学，可以看看 <a href="../products/t1.html">天鸢 T-1 Python 编程无人机</a>，具体硬件性能、扩展接口和载荷方案可进一步咨询工程师。</p></aside>
+    </article>
+  </main>
+  <!--#footer-->
+</body>
+</html>

@@ -3,8 +3,7 @@
   <url><loc>https://www.tianyuan.space/index.html</loc><lastmod>2026-05-16</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://www.tianyuan.space/about.html</loc><lastmod>2026-05-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.tianyuan.space/contact.html</loc><lastmod>2026-05-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.tianyuan.space/study-tour.html</loc><lastmod>2026-05-16</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.tianyuan.space/articles.html</loc><lastmod>2026-05-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.tianyuan.space/articles.html</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.tianyuan.space/products/custom-fixed-wing.html</loc><lastmod>2026-05-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.tianyuan.space/products/f450.html</loc><lastmod>2026-05-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.tianyuan.space/products/f550.html</loc><lastmod>2026-05-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -14,6 +13,7 @@
   <url><loc>https://www.tianyuan.space/products/multirotor.html</loc><lastmod>2026-05-16</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
   <url><loc>https://www.tianyuan.space/products/safe-trainer-platform.html</loc><lastmod>2026-05-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.tianyuan.space/products/soccer-drone.html</loc><lastmod>2026-05-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.tianyuan.space/products/t1.html</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.tianyuan.space/products/virtual-simulation-lab.html</loc><lastmod>2026-05-16</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
   <url><loc>https://www.tianyuan.space/products/vtol.html</loc><lastmod>2026-05-16</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
   <url><loc>https://www.tianyuan.space/articles/article-summer-uav-training-camp-benefits.html</loc><lastmod>2026-05-16</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
@@ -23,4 +23,16 @@
   <url><loc>https://www.tianyuan.space/articles/article-uav-lab-procurement-deliverables.html</loc><lastmod>2026-05-16</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
   <url><loc>https://www.tianyuan.space/articles/article-vtol-fixed-wing-teaching-platform.html</loc><lastmod>2026-05-16</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
   <url><loc>https://www.tianyuan.space/articles/article-why-choose-tianyuan-education-uav-kit.html</loc><lastmod>2026-05-16</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://www.tianyuan.space/articles/article-python-drone-control.html</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://www.tianyuan.space/articles/article-python-drone-development-architecture.html</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://www.tianyuan.space/articles/article-python-drone-sitl-raspberry-pi.html</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://www.tianyuan.space/articles/article-python-drone-flight-paths.html</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://www.tianyuan.space/articles/article-python-drone-middle-school-benefits.html</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://www.tianyuan.space/articles/article-python-drone-university-practical-teaching.html</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://www.tianyuan.space/articles/article-python-drone-curriculum-design.html</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://www.tianyuan.space/articles/article-python-drone-project-assessment.html</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://www.tianyuan.space/docs/index.html</loc><lastmod>2026-09-14</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.tianyuan.space/docs/local-dev.html</loc><lastmod>2026-09-14</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://www.tianyuan.space/docs/vercel-deploy.html</loc><lastmod>2026-09-14</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://www.tianyuan.space/docs/site-structure.html</loc><lastmod>2026-09-14</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
 </urlset>

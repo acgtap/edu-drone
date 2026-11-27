@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="../assets/images/brand/tianyuan-lab-logo.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>天鸢 T-1 Python 编程无人机｜教学无人机｜天鸢实验室</title>
+  <meta name="description" content="天鸢 T-1 Python 编程教学无人机，采用 480mm 折叠碳纤维四旋翼机架、STM32F427 开源飞控与树莓派，支持 Python 控制、地面站调参和模块扩展，飞行时间 15–25 分钟，配套实训手册、教学视频与开发工具。" />
+  <meta name="keywords" content="天鸢T-1,Python编程无人机,教学无人机,四旋翼开发平台,STM32F427,树莓派无人机,天鸢实验室" />
+  <link rel="canonical" href="../products/t1.html" />
+  <meta property="og:title" content="天鸢 T-1 Python 编程无人机｜天鸢实验室" />
+  <meta property="og:description" content="480mm 折叠碳纤维四旋翼教学平台，支持 Python 控制、开源飞控二次开发与多种教学套件扩展。" />
+  <meta property="og:image" content="../assets/images/t1/t1-platform-diagram.svg" />
+  <meta property="og:type" content="product" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="t1-page">
+  <!--#nav-->
+  <main>
+    <section class="hero" id="product">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>天鸢 T-1 Python 编程无人机</h1>
+          <p class="lead">折叠碳纤维四旋翼教学平台，支持 Python 控制与开源飞控二次开发，配套树莓派、地面站软件和实训资料，适用于飞行训练、装调实训与编程教学。</p>
+          <div class="hero-actions"><a class="btn" href="#specs">查看产品参数</a><a class="btn secondary" href="../contact.html">咨询产品</a></div>
+          <div class="hero-meta">
+            <div class="meta-item"><span class="meta-value">Python</span><span class="meta-label">编程控制</span></div>
+            <div class="meta-item"><span class="meta-value">480 mm</span><span class="meta-label">对角轴距</span></div>
+            <div class="meta-item"><span class="meta-value">15–25 min</span><span class="meta-label">飞行时间，视环境而定</span></div>
+          </div>
+        </div>
+        <figure class="hero-visual">
+          <img src="../assets/images/t1/t1-platform-diagram.svg" alt="天鸢 T-1 折叠四旋翼结构示意，展示 X 型机架、四组动力、中心飞控与开发模块" width="1200" height="800" />
+          <figcaption class="visual-caption">T-1 折叠四旋翼结构示意</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="features-title">
+      <div class="section-heading"><h2 id="features-title">从飞行实训到 Python 开发</h2></div>
+      <div class="grid-3">
+        <article class="card"><h3>开源编程</h3><p>STM32F427 Cortex-M4 飞控采用独立减震设计，代码完全开源，支持 Python 控制与二次开发。</p></article>
+        <article class="card"><h3>地面站实训</h3><p>通过配套地面站完成 PID 调参、传感器校准、参数设置与航线规划。</p></article>
+        <article class="card"><h3>模块扩展</h3><p>电池仓底部可安装寻迹、小球投放、钩瓶、激光打靶、航拍与机械抓取套件；支持光流、激光避障、摄像头等外设。</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="python-demo" aria-labelledby="python-demo-title">
+      <div class="section-heading"><h2 id="python-demo-title">用 Python 控制一次飞行</h2></div>
+      <div class="t1-demo" id="t1-python-demo">
+        <div class="t1-demo-code">
+          <div class="t1-demo-code-header"><span>flight_demo.py</span><span>教学伪代码</span></div>
+          <pre aria-label="Python 飞行控制流程示例"><code><span class="t1-demo-line" data-step="0"><span class="t1-demo-comment"># 连接飞控</span>
+drone.<span class="t1-demo-function">connect</span>()</span>
+<span class="t1-demo-line" data-step="1"><span class="t1-demo-comment"># 起飞至 1.5 米</span>
+drone.<span class="t1-demo-function">takeoff</span>(altitude=<span class="t1-demo-number">1.5</span>)</span>
+<span class="t1-demo-line" data-step="2"><span class="t1-demo-comment"># 悬停 3 秒</span>
+drone.<span class="t1-demo-function">hover</span>(seconds=<span class="t1-demo-number">3</span>)</span>
+<span class="t1-demo-line" data-step="3"><span class="t1-demo-comment"># 降落</span>
+drone.<span class="t1-demo-function">land</span>()</span></code></pre>
+          <p class="t1-demo-note">接口写法为教学示意，实际开发以配套资料为准。</p>
+        </div>
+        <div class="t1-demo-preview">
+          <div class="t1-demo-preview-header"><span>飞行流程模拟</span><span>高度指令 <strong id="t1-demo-height">0.0 m</strong></span></div>
+          <div class="t1-demo-scene" id="t1-demo-scene" data-stage="idle">
+            <span class="t1-demo-height-mark" aria-hidden="true">1.5 m</span>
+            <svg class="t1-demo-drone" viewBox="0 0 160 72" role="img" aria-label="无人机飞行位置示意">
+              <g fill="none" stroke="#34465b" stroke-width="5" stroke-linecap="round"><path d="M32 27 80 38 128 27M64 45 59 62M96 45 101 62"/><path d="M49 63H69M91 63H111" stroke-width="3"/></g>
+              <g fill="#526d8c"><rect x="25" y="21" width="14" height="13" rx="4"/><rect x="121" y="21" width="14" height="13" rx="4"/></g>
+              <g stroke="#1d4f87" stroke-width="4" stroke-linecap="round"><path d="M9 17H55M105 17H151"/></g>
+              <rect x="58" y="28" width="44" height="22" rx="8" fill="#14263b"/><circle cx="80" cy="38" r="3" fill="#73d8c1"/>
+            </svg>
+            <span class="t1-demo-ground" aria-hidden="true">地面</span>
+          </div>
+          <div class="t1-demo-controls">
+            <p id="t1-demo-status" role="status" aria-live="polite">连接 → 起飞 → 悬停 → 降落</p>
+            <button class="btn secondary" id="t1-demo-play" type="button" hidden>播放演示</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="specs" aria-labelledby="specs-title">
+      <div class="section-heading"><h2 id="specs-title">产品参数</h2></div>
+      <table class="spec-table" aria-label="天鸢 T-1 产品参数">
+        <tbody>
+          <tr><th scope="row">机架与尺寸</th><td>X 型碳纤维四旋翼，可折叠机臂；对角轴距 480 mm，机身尺寸 338 × 341 × 245 mm。</td></tr>
+          <tr><th scope="row">飞控</th><td>STM32F427 Cortex-M4，168 MHz，2 MB Flash、256 KB RAM，配 STM32F103 备份协处理器；独立减震，支持四轴、六轴控制。</td></tr>
+          <tr><th scope="row">开发主机</th><td>树莓派，BCM2837 四核 1.2 GHz 64 位 CPU、1 GB 内存，支持以太网、Wi-Fi、蓝牙及 GPIO、CSI 等接口。</td></tr>
+          <tr><th scope="row">动力系统</th><td>A2212 KV980 无刷电机、20 A 电调、9045 尼龙螺旋桨 2 对。</td></tr>
+          <tr><th scope="row">遥控器</th><td>8 通道，支持 PWM、S.BUS 输出。</td></tr>
+          <tr><th scope="row">电池</th><td>4200 mAh / 3S / 25C 动力锂电池，XT60 接头，配充电器与低电压报警器。</td></tr>
+          <tr><th scope="row">接口与定位</th><td>5 路 UART、2 路 CAN、I²C、SPI、Micro USB 等接口；外置多星座 GPS 模块，附带电流计。</td></tr>
+          <tr><th scope="row">飞行模式</th><td>自稳（姿态）、气压计定高、降落等。</td></tr>
+          <tr><th scope="row">飞行时间</th><td>15–25 分钟，取决于飞行环境。</td></tr>
+          <tr><th scope="row">飞行速度</th><td>最大飞行速度 15 m/s，最大巡航速度 12 m/s；最大上升 / 下降速度 5 / 4 m/s。</td></tr>
+          <tr><th scope="row">遥控距离</th><td>最远 1000 m。</td></tr>
+          <tr><th scope="row">旋转角速度</th><td>俯仰轴 20°/s，航向轴 60°/s。</td></tr>
+          <tr><th scope="row">定高精度</th><td>气压计定高精度 ±0.5 m。</td></tr>
+          <tr><th scope="row">工作环境</th><td>飞行时最大风速 6 m/s；工作温度 −10 ℃ 至 45 ℃。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" aria-labelledby="delivery-title">
+      <div class="section-heading"><h2 id="delivery-title">配套教学资料与工具</h2></div>
+      <ul class="deliver-list">
+        <li>纸质实训手册、飞行教学视频与开发环境教程。</li>
+        <li>PC 地面站软件、飞控编程开发环境与飞控下载驱动。</li>
+        <li>2 mm、2.5 mm 六角扳手各 1 把，3M 胶 2 份。</li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="custom-title">
+      <div class="section-heading"><h2 id="custom-title">硬件与载荷定制</h2><p>可根据教学与项目需求定制硬件性能及载荷配置，具体要求与详细方案请咨询工程师。</p></div>
+      <a class="btn" href="../contact.html">咨询工程师</a>
+    </section>
+  </main>
+  <!--#footer-->
+  <script defer src="../assets/js/t1-demo.js"></script>
+</body>
+</html>

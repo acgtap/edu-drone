@@ -1,0 +1,15 @@
+{
+  "name": "tianyuan-lab-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "天鸢实验室官网：静态渲染器（统一导航栏与页脚）+ Markdown 文档 + Vercel 部署",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "markers": "node scripts/init-markers.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="../assets/images/brand/tianyuan-lab-logo.png" />
+  <title>从 SITL 仿真到树莓派部署：Python 无人机程序如何验证｜天鸢实验室</title>
+  <meta name="description" content="结合 pyhton-drone 的 Windows SITL 和树莓派部署流程，介绍航线离线预览、仿真连接、软件环境检查、被动心跳检测与飞行日志，区分各阶段的验证结果。" />
+  <meta name="keywords" content="SITL无人机仿真,Python无人机部署,树莓派Pixhawk,ArduCopter,飞控心跳检测,无人机开发验证,天鸢T-1" />
+  <link rel="canonical" href="https://www.tianyuan.space/articles/article-python-drone-sitl-raspberry-pi.html" />
+  <meta property="og:title" content="从 SITL 仿真到树莓派部署：Python 无人机程序如何验证" />
+  <meta property="og:description" content="沿着离线预览、SITL、树莓派环境与飞控连接，逐步验证 Python 无人机任务。" />
+  <meta property="og:type" content="article" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="programming-page">
+  <!--#nav-->
+  <main>
+    <article class="section article-detail programming-article">
+      <a class="article-back" href="../articles.html">← 返回文章列表</a>
+      <h1>从 SITL 仿真到树莓派部署：Python 无人机程序如何验证</h1>
+      <p class="lead">一段程序能加载、能连接飞控、能完成仿真任务，分别回答不同的问题。pyhton-drone 把这些环节拆开，便于逐步定位环境、连接与任务逻辑中的问题。</p>
+
+      <h2>第一阶段：检查参数与航线几何</h2>
+      <p>项目的 <code>--dry-run</code> 会输出参数和前 / 右偏移，并在连接飞控前结束。可以先比较同一航线在两套实现中的输出，核对尺寸、方向、圈数和终点。</p>
+      <pre aria-label="DroneKit 八字航线离线预览"><code>.\.venv\Scripts\python.exe examples\dronekit_flight.py --pattern eight --length 6 --width 3 --samples 16 --altitude 3 --speed 1 --dry-run</code></pre>
+      <p>这里的预览用于确认规划结果。它没有读取真实定位、环境或电池数据，因此后续还需要分别检查运行环境和飞控状态。</p>
+
+      <h2>第二阶段：连接 Windows SITL</h2>
+      <p>SITL 在电脑上运行仿真飞控。按项目说明准备环境后，在根目录的 PowerShell 中启动：</p>
+      <pre aria-label="启动项目本机 SITL"><code>&amp; .\sitl\start_sitl.ps1</code></pre>
+      <p>项目为 Python 程序提供 <code>tcp:127.0.0.1:5760</code>，为 Mission Planner 等地面站提供 TCP 端口 <code>5762</code>。它们通向同一个仿真飞行器：地面站适合观察状态与轨迹，Python 程序负责所选任务的控制流程。一次只运行一个控制任务。</p>
+      <p>仿真重点是观察任务如何从 GUIDED、起飞和航点跟踪进入 LAND，并最终自动上锁；出现超时、模式变化或遥测异常时，也应检查程序是否按设计退出。具体任务与参数可参考<a href="article-python-drone-control.html">Python 控制入门</a>。</p>
+
+      <h2>第三阶段：在树莓派建立独立环境</h2>
+      <p>仓库的 <code>raspberrypi-deploy/</code> 包含安装、检查和运行入口。Windows 与树莓派分别使用各自的虚拟环境和依赖；部署时应核对树莓派系统架构、Python 版本及项目要求。</p>
+      <p>现有离线包面向 Linux ARM64 与标准 CPython 3.13，安装流程会检查依赖和文件完整性，并通过实际运行入口执行航线预览。DroneKit 的新 Python 导入兼容处理位于 <code>compat/</code>，因此应通过配套入口加载环境。</p>
+      <p>对于使用项目离线安装方案的设备，登录树莓派后可执行环境诊断：</p>
+      <pre aria-label="树莓派离线安装环境诊断"><code>cd ~/drone-python
+bash run.sh doctor</code></pre>
+      <p><code>doctor</code> 用于核对软件环境与入口。飞控连接另有独立检查，正常的软件环境并不自动代表串口或定位已经就绪。</p>
+
+      <h2>第四阶段：被动检查实际飞控连接</h2>
+      <pre aria-label="检查树莓派连接的实际飞控"><code>cd ~/drone-python
+bash run.sh check</code></pre>
+      <p><code>check_fc.py</code> 接收并筛选 ArduPilot 飞控心跳，检查成功后生成 <code>fc.json</code>，保存本次检测到的设备路径、波特率和目标编号。该检查不发送解锁、模式切换或运动指令。设备更换、重新插拔或重启后，应重新检查当前连接。</p>
+      <p>树莓派上的正式任务入口从 <code>fc.json</code> 读取连接信息；<code>--dry-run</code> 仍可用于离线查看航线。下面这条命令只预览航线：</p>
+      <pre aria-label="通过树莓派运行入口预览圆形航线"><code>bash run.sh pymavlink --pattern circle --radius 2 --samples 16 --altitude 3 --speed 1 --dry-run</code></pre>
+
+      <h2>把每一步的验证结果分开记录</h2>
+      <div class="article-table-scroll" role="region" aria-label="开发验证阶段对照表" tabindex="0">
+        <table class="spec-table">
+          <thead><tr><th scope="col">阶段</th><th scope="col">主要观察</th><th scope="col">得到的结论</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">离线预览</th><td>参数与航点偏移</td><td>所选参数可以生成预期的规划几何。</td></tr>
+            <tr><th scope="row">环境诊断</th><td>依赖、文件与真实入口</td><td>当前设备的软件环境通过对应检查。</td></tr>
+            <tr><th scope="row">心跳检测</th><td>实际设备和飞控消息</td><td>本次检查获得了目标飞控的通信数据。</td></tr>
+            <tr><th scope="row">SITL 任务</th><td>模式、轨迹、降落与上锁</td><td>所测参数组合完成了对应仿真流程。</td></tr>
+            <tr><th scope="row">现场任务</th><td>真实定位、环境与飞行记录</td><td>需按实际设备和场地逐项验收。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>项目的 SITL 说明记录了 pymavlink 小圆与 DroneKit 小八字的任务完成情况。阅读这些记录时，应同时关注实现版本、尺寸和参数；把一次成功的结果用于新配置前，仍需要对新组合做验证。</p>
+      <p>任务运行会在 <code>flight-logs/</code> 生成 JSONL 记录，包含参考航向、规划目标、遥测、指令确认和结束原因。结合这些记录，才能区分“发送了目标”“飞控接受了请求”和“实际达到目标”。</p>
+      <aside class="article-product-note" aria-label="配套教学平台"><p>如需将仿真、树莓派开发与飞行实训连成一套课程，可以看看 <a href="../products/t1.html">天鸢 T-1 Python 编程无人机</a>，再与工程师沟通教学环境和硬件配置。</p></aside>
+    </article>
+  </main>
+  <!--#footer-->
+</body>
+</html>
